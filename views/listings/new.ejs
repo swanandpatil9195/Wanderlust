@@ -4,7 +4,7 @@
 
             <body>
                 <h3>Create New Listing </h3>
-                <form method="POST" action="/listings" novalidate class="needs-validation">
+                <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
                     <div class="mb-3">
                         <label for="title" class="form-label">Title</label>
                         <input type="text" name="listing[title]" placeholder=" enter title" class="form-control" required>
@@ -20,9 +20,11 @@
                     </div>
 
 
-                    <div class="mb-3">
-                        <label for="img" class="form-label">Image link</label>
-                        <input type="text" name="listing[image][url]" placeholder="enter image url" class="form-control">
+                   
+
+                     <div class="mb-3">
+                        <label for="img" class="form-label">Upload listing image</label>
+                        <input type="file" name="listing[image]"  class="form-control">
                         <div class="invalid-feedback">image is not valid</div>
                     </div>
 
