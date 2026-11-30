@@ -10,15 +10,8 @@ const listingSchema = new Schema({
     },
     description: String,
     image: {
-        filename: {
-            type: String,
-            default: "listingimage"
-        },
-        url: {
-            type: String,
-            default: Default_Image,
-            set: (v) => v === "" ? Default_Image : v,
-        }
+        url: String,
+        filename:String,
     },
     price: Number,
     location: String,
