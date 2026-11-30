@@ -4,57 +4,69 @@
 
             <body>
                 <h3>Create New Listing </h3>
-                <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+                <form method="POST" action="/listings" novalidate class="needs-validation"
+                    enctype="multipart/form-data">
                     <div class="mb-3">
                         <label for="title" class="form-label">Title</label>
-                        <input type="text" name="listing[title]" placeholder=" enter title" class="form-control" required>
+                        <input type="text" name="listing[title]" placeholder=" enter title" class="form-control"
+                            required>
                         <div class="valid-feedback">Title looks good</div>
                     </div>
 
 
                     <div class="mb-3">
                         <label for="description" class="form-label">Description</label>
-                        <textarea name="listing[description]" placeholder="enter discription"
-                            class="form-control" required></textarea>
-                            <div class="invalid-feedback">description is not valid</div>
-                    </div>
-
-
-                   
-
-                     <div class="mb-3">
-                        <label for="image" class="form-label">Upload listing image</label>
-                        <input type="file" name="listing[image]"  class="form-control" required>
-                        <div class="invalid-feedback">image is not valid</div>
-                    </div>
-
-                    <div class="row">
-                        <div class="mb-3 col-md-4">
-                            <label for="price" class="form-label">price</label>
-                            <input  name="listing[price]" placeholder="enter price" class="form-control" required>
-                            <div class="invalid-feedback">price should be valid</div>
-                        </div>
-
-
-                        <div class="mb-3 col-md-8">
-                            <label for="country" class="form-label">country</label>
-                            <input type="text" name="listing[country]" placeholder="enter country" class="form-control" required>
-                            <div class="invalid-feedback">country is not valid</div>
-                        </div>
-
+                        <textarea name="listing[description]" placeholder="enter discription" class="form-control"
+                            required></textarea>
+                        <div class="invalid-feedback">description is not valid</div>
                     </div>
 
 
 
 
                     <div class="mb-3">
-                        <label for="location" class="form-label">location</label>
-                        <input type="text" name="listing[location]" placeholder="enter location" class="form-control" required>
+                        <label for="image" class="form-label">Upload listing image</label>
+                        <input type="file" name="listing[image]" class="form-control" required>
+                        <div class="invalid-feedback">image is not valid</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <label for="price" class="form-label">Price</label>
+                            <input name="listing[price]" placeholder="enter price" class="form-control" required>
+                            <div class="invalid-feedback">price should be valid</div>
+                        </div>
+
+
+                        <div class="mb-3 col-md-8">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" name="listing[country]" placeholder="enter country" class="form-control"
+                                required>
+                            <div class="invalid-feedback">country is not valid</div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" name="listing[location]" placeholder="enter location" class="form-control"
+                            required>
                         <div class="invalid-feedback">location is not valid</div>
                     </div>
-                   
+                    <p>Select relavent category below</p>
+                    <input type="checkbox" name="listing[category]" value="rooms"> Rooms
+                    <input type="checkbox" name="listing[category]" value="arctic"> Arctic
+                    <input type="checkbox" name="listing[category]" value="mountains"> Mountains
+                    <input type="checkbox" name="listing[category]" value="iconic-cities"> Iconic Cities
+                    <input type="checkbox" name="listing[category]" value="pools"> Amazing pools
+                    <input type="checkbox" name="listing[category]" value="castles"> Castles
+                    <input type="checkbox" name="listing[category]" value="camping"> Camping
+                    <input type="checkbox" name="listing[category]" value="farms"> Farms
+                    <br>
+
                     <button class="btn btn-dark add-btn mt-3 mb-4">ADD</button>
-                    
+
                 </form>
 
             </body>

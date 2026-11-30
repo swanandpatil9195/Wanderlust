@@ -1,9 +1,68 @@
-<% layout("/layouts/boilerplate") %> 
+<% layout("/layouts/boilerplate") %>
 
-    <body>
-        <h3>All Listings </h3>
-        <!--<form method="GET" action="/listings/new">
-<button>create new listings</button></form> -->
+    <style>
+        #filters {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .filter {
+            text-align: center;
+            margin-right: 2rem;
+            margin-top: 1rem;
+            opacity: 0.7;
+        }
+
+        .filter:hover {
+            opacity: 1;
+            cursor: pointer;
+
+        }
+
+        .filter p {
+            font-size: 0.8rem;
+        }
+
+        .filter-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .filter.active {
+            opacity: 1;
+            border-bottom: 2px solid black;
+        }
+    </style>
+
+    <% const filters=[ ["trending", "fa-solid fa-fire" , "Trending" ], ["rooms", "fa-solid fa-bed" , "Rooms" ],
+        ["arctic", "fa-regular fa-snowflake" , "Arctic" ], ["mountains", "fa-solid fa-mountain" , "Mountain views" ],
+        ["iconic-cities", "fa-solid fa-mountain-city" , "Iconic cities" ], ["pools", "fa-solid fa-person-swimming"
+        , "Amazing pools" ], ["castles", "fa-brands fa-fort-awesome" , "Castles" ], ["camping", "fa-solid fa-campground"
+        , "Camping" ], ["farms", "fa-solid fa-cow" , "Farms" ], ]; %>
+
+        <div id="filters">
+            <a href="/listings" class="filter-link">
+                <div class="filter <%= !category ? 'active' : '' %>">
+                    <div><i class="fa-solid fa-border-all"></i></div>
+                    <p>All</p>
+                </div>
+            </a>
+
+            <% for (let [slug, icon, label] of filters) { %>
+                <a href="/listings?category=<%= slug %>" class="filter-link">
+                    <div class="filter <%= category === slug ? 'active' : '' %>">
+                        <div><i class="<%= icon %>"></i></div>
+                        <p>
+                            <%= label %>
+                        </p>
+                    </div>
+                </a>
+                <% } %>
+        </div>
+
+        <% if (allListings.length === 0) { %>
+    <p class="mt-4 text-center">No listings found in this category yet.</p>
+<% } %>
 
         <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
             <% for (let listing of allListings) { %>
@@ -25,9 +84,3 @@
                 </a>
                 <% } %>
         </div>
-
-
-
-
-
-    </body>

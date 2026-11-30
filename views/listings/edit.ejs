@@ -49,6 +49,16 @@
                         required>
                 </div>
 
+                 <p>Select relavent category below</p>
+                    <input type="checkbox" name="listing[category]" value="rooms"<%= listing.category.includes("rooms") ? "checked" : "" %>> Rooms
+                    <input type="checkbox" name="listing[category]" value="arctic"<%= listing.category.includes("arctic") ? "checked" : "" %>> Arctic
+                    <input type="checkbox" name="listing[category]" value="mountains"<%= listing.category.includes("mountains") ? "checked" : "" %>> Mountains
+                    <input type="checkbox" name="listing[category]" value="iconic-cities"<%= listing.category.includes("iconic-cities") ? "checked" : "" %>> Iconic-Cities
+                    <input type="checkbox" name="listing[category]" value="pools"<%= listing.category.includes("pools") ? "checked" : "" %>> Pools
+                    <input type="checkbox" name="listing[category]" value="castles"<%= listing.category.includes("castles") ? "checked" : "" %>> Castles
+                    <input type="checkbox" name="listing[category]" value="camping"<%= listing.category.includes("camping") ? "checked" : "" %>> Camping
+                    <input type="checkbox" name="listing[category]" value="farms"<%= listing.category.includes("farms") ? "checked" : "" %>> Farms
+                    <br>
 
 
                 <button class="btn btn-dark edit-btn mt-3 mb-4">Edit </button>

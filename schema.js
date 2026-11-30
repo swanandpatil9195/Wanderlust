@@ -11,7 +11,9 @@ module.exports.listingSchema = Joi.object({
             filename: Joi.string().allow("", null),
             url: Joi.string().allow("", null),
         }).optional(),
-
+        category: Joi.array()
+            .items(Joi.string().valid("rooms", "arctic", "mountains", "iconic-cities", "pools", "castles", "camping", "farms"))
+            .single().min(1).required(),
     }).required()
 });
 
