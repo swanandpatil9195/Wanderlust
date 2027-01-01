@@ -51,7 +51,7 @@ const store = MongoStore.create({
     touchAfter: 24 * 3600,
 });
 
-store.on("error", () => {
+store.on("error", (err) => {
 console.log("ERROR in MONGO SESSION STORE", err);
 })
 
@@ -120,8 +120,11 @@ app.all("/{*any}", (req, res, next) => {
 
 
 app.use((err, req, res, next) => {
-    let { statusCode = 500 } = err;
-    res.status(statusCode).render("error.ejs", { err });
+    const statusCode = err.statusCode || 500;
+    console.error(err);   
+
+    const message = statusCode < 500 ? err.message : "Something went wrong. Please try again.";
+    res.status(statusCode).render("error.ejs", { message });
 });
 
 
