@@ -2,20 +2,30 @@ const Listing = require("../models/listing");
 
 module.exports.index = async (req, res) => {
     const { category } = req.query;
+    const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+    const filter = {};
+
+    if (q) {
+       
+        const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+        filter.$or = [{ title: regex }, { location: regex }, { country: regex }];
+    }
+
     let allListings;
 
     if (category === "trending") {
         allListings = await Listing.aggregate([
+            { $match: filter },
             { $addFields: { reviewCount: { $size: { $ifNull: ["$reviews", []] } } } },
             { $sort: { reviewCount: -1 } },
             { $limit: 12 },
         ]);
-    } else if (category) {
-        allListings = await Listing.find({ category });
     } else {
-        allListings = await Listing.find({});
+        if (category) filter.category = category;
+        allListings = await Listing.find(filter);
     }
-    res.render("listings/index.ejs", { allListings, category });
+
+    res.render("listings/index.ejs", { allListings, category, q });
 };
 
 module.exports.renderNewForm = (req, res) => {

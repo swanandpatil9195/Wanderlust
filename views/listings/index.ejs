@@ -70,7 +70,9 @@
         </div>
 
         <% if (allListings.length===0) { %>
-            <p class="mt-4 text-center">No listings found in this category yet.</p>
+            <p class="mt-4 text-center">
+                <%= q ? `No listings found for "${q}" .` : "No listings found in this category yet." %>
+            </p>
             <% } %>
 
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3">
